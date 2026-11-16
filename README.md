@@ -1,65 +1,33 @@
-# Scraping_web
+# Raymond Weil Watch Catalogue Scraper
 
-#Date_created
+Scrapes the full watch catalogue from the [Raymond Weil website](https://www.raymond-weil.com/en/) into a clean, analysis-ready CSV.
 
+## How it works
 
-**Project Overview**
+1. **Selenium** opens the catalogue, accepts the cookie banner and scrolls until every product is loaded.
+2. **BeautifulSoup** collects each product's title and link from the listing page.
+3. **requests + BeautifulSoup** visit every product page and extract its specifications and description.
+4. The results are written to `raymond_weil_project.csv`.
 
-This Python project leverages web scraping and browser automation techniques to extract comprehensive product details for watches listed on the official Raymond Weil website ([https://www.raymond-weil.com/en/](https://www.raymond-weil.com/en/)).
+## Output (`raymond_weil_project.csv`)
 
-**Core Functionality**
+One row per watch. Columns include reference number, product URL, type (men's/ladies'), collection, model, price, image URL, case shape and material, bezel, water resistance and full description.
 
-1.  **Dynamic Loading:**  Employs Selenium to open the website, handle cookie consent interactions, and scroll the pages, triggering the loading of all product listings.
-2.  **Initial Scraping:**  Parses the initial HTML source with BeautifulSoup to gather basic product information (title, product link).
-3.  **Detailed Extraction:**  Utilizes requests to fetch individual product pages and BeautifulSoup to scrape in-depth specifications, descriptions, and other attributes.
-4.  **CSV Export:**  Organizes collected data into a well-structured CSV file ("raymond_weil_project.csv").
+## Run it
 
-**Dependencies**
+```bash
+pip install -r requirements.txt
+jupyter notebook Scraping.ipynb
+```
 
-*   requests
-*   BeautifulSoup4
-*   selenium
-*   webdriver_manager (or a compatible WebDriver for your chosen browser)
-*   csv
+You need Google Chrome installed. Selenium 4 downloads a matching ChromeDriver automatically.
 
-**Instructions**
+## Notes
 
-1.  **Install Dependencies:** 
-    pip install requests beautifulsoup4 selenium webdriver_manager csv
+- Website layouts change. If a field comes back empty, update its CSS selector.
+- Please respect the site's terms of service and keep the request rate low.
+- An earlier version of this scraper lived in `Scriping-rcp`, which is now archived.
 
-    
-3.  **Download WebDriver:**  Ensure you have a WebDriver (e.g., ChromeDriver) installed and placed in your PATH or accessible to the script.
-4.  **Run the Script:**
-    
-    python scraping_web.py
-    
+## License
 
-**Data Structure (raymond_weil_project.csv)**
-
-The CSV file includes columns such as:
-
-*   Reference Number
-*   Product URL
-*   Type (e.g., Ladies', Men's)
-*   Brand 
-*   Year Introduced
-*   Collection (Parent Model)
-*   Specific Model
-*   Nickname
-*   Marketing Name
-*   Style
-*   Price
-*   Image URL
-*   Case Shape, Case Material, Bezel, Water Resistance, ... 
-*   Full Description
-*   ... (and more)
-
-**Potential Enhancements**
-
-*   **Error Handling:** Add more robust error handling (try-except blocks) to gracefully handle website changes or unexpected issues.
-*   **Efficiency:**  Explore if Raymond Weil provides an API that might offer a more direct way to get product data.
-*   **Data Analysis:**  Create separate scripts or notebooks to analyze the collected data (price trends, popular features, etc.)
-
-**Disclaimer**
-
-Please  respect the Raymond Weil website's terms of service and avoid excessively frequent requests.
+Code: [MIT](LICENSE). The scraped product data belongs to Raymond Weil.
